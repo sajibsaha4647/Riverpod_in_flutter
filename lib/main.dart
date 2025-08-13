@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:solid_riverpod/routes/app_routes.dart';
 
+import 'app_injection.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // await FlutterLocalization.instance.ensureInitialized();
@@ -17,8 +19,17 @@ class MyApp extends ConsumerStatefulWidget {
 
 class _MyAppState extends ConsumerState<MyApp> {
   // This widget is the root of your application.
+
   @override
-  Widget build(BuildContext context) {
+  void initState() {
+    super.initState();
+    ref.read(bootstrapProvider);
+  }
+
+  @override
+  Widget build(
+    BuildContext context,
+  ) {
     final router = ref.watch(appRouter);
     return MaterialApp.router(
       title: 'Flutter Demo',
